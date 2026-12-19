@@ -2,6 +2,9 @@ from flask import Flask, render_template, request, redirect
 from models import db, Chore, Completion
 from datetime import datetime, date, timedelta
 import calendar as calendar_module
+import platform
+import subprocess
+import threading
 
 app = Flask(__name__)
 
@@ -443,6 +446,24 @@ def calendar():
                             overdue_chores=overdue_chores,
                             upcoming_chores=upcoming_chores,
                             view=view)
+
+@app.route('/shutdown', methods=['POST'])
+def shutdown():
+    # Only shut down on the Pi (Linux), never on your Mac while testing
+    if platform.system() == 'Linux':
+        # Wait 3 seconds so the "shutting down" page has time to load first
+        threading.Timer(
+            3, lambda: subprocess.run(['sudo', '-n', '/usr/sbin/shutdown', '-h', 'now'])
+        ).start()
+        message = "Shutting down... Wait for the green light to stop blinking before unplugging."
+    else:
+        message = "Shutdown only works on the Pi. Skipped on this computer."
+
+    return f"""<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shutting down</title></head>
+<body style="background:#111;color:#eee;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;font-size:1.5rem;padding:1rem;">
+<p>{message}</p>
+</body></html>"""
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0')

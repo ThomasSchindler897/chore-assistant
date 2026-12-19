@@ -298,6 +298,14 @@
                         <a class="nav-link" href="/about">About</a>
                     </li>
                     <li class="nav-item">
+                        <form action="{{ url_for('shutdown') }}" method="POST" class="d-inline"
+                            onsubmit="return confirm('Shut down the Chore Assistant?');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm ms-lg-2 mt-2 mt-lg-0">
+                            <i class="fa-solid fa-power-off"></i> Shut down
+                            </button>
+                        </form>
+                    </li>
+                    <li class="nav-item">
                         <button class="theme-toggle" id="darkModeToggle" title="Toggle dark mode">
                             <i class="fas fa-moon"></i>
                         </button>
