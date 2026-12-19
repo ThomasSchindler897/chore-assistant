@@ -453,7 +453,7 @@ def shutdown():
     if platform.system() == 'Linux':
         # Wait 3 seconds so the "shutting down" page has time to load first
         threading.Timer(
-            3, lambda: subprocess.run(['sudo', '-n', '/usr/sbin/shutdown', '-h', 'now'])
+            3, lambda: subprocess.run(['/usr/bin/sudo', '-n', '/usr/sbin/shutdown', '-h', 'now'])
         ).start()
         message = "Shutting down... Wait for the green light to stop blinking before unplugging."
     else:
